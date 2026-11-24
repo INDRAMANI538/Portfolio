@@ -1,32 +1,28 @@
-import React from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import About from './components/About';
-import Education from './components/Education'; // ✅ Import Education
-import Skills from './components/Skills';
 import Projects from './components/Projects';
+import About from './components/About';
+import Skills from './components/Skills';
+import Education from './components/Education';
+import Certificates from './components/Certificates';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
-import Cursor from './components/Cursor';
-import Certificates from './components/Certificates';
 
-
-
-function App() {
+export default function App() {
   return (
-    <div className="bg-white dark:bg-gray-900 text-gray-900 dark:text-white">
-      <Cursor />
+    <>
+      <a className="skip-link" href="#main">Skip to content</a>
       <Navbar />
-      <Hero />
-      <About />
-      <Education /> {/* ✅ Add Education section here */}
-      <Skills />
-      <Certificates/>
-      <Projects />
-      <Contact />
+      <main id="main" tabIndex={-1}>
+        <Hero />
+        <Projects />
+        <About />
+        <Skills />
+        <Education />
+        <Certificates />
+        <Contact />
+      </main>
       <Footer />
-    </div>
+    </>
   );
 }
-
-export default App;
