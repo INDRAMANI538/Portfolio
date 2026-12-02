@@ -1,0 +1,28 @@
+:root {
+  color-scheme: dark;
+  --bg: #101112;
+  --band: #17181b;
+  --panel: #202225;
+  --text: #f4f3ef;
+  --muted: #b7bac0;
+  --accent: #e1e3e7;
+  --line: #383a40;
+  --control-line: #747780;
+  --sans: Inter, system-ui, sans-serif;
+  --mono: ui-monospace, Consolas, monospace;
+  --display: clamp(3.4rem, 1.4rem + 6.8vw, 7.6rem);
+  --heading: clamp(2.35rem, 1.5rem + 3vw, 4.5rem);
+  --lead: clamp(1rem, .9rem + .4vw, 1.25rem);
+  --space-sm: .5rem;
+  --space-md: 1rem;
+  --section-space: clamp(3.5rem, 8vw, 8rem);
+  --gutter: clamp(1.25rem, 5vw, 4rem);
+  --content: 72rem;
+  --layer-header: 5;
+  --layer-skip: 10;
+  --elevation: 0 12px 36px rgb(0 0 0 / .2);
+  --quick: 160ms;
+  --reveal: 440ms;
+  --ease-out: cubic-bezier(.2,.75,.25,1);
+  --spring: cubic-bezier(.22,1.38,.44,1);
+}

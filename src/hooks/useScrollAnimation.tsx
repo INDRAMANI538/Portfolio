@@ -1,40 +1,22 @@
 import { useEffect, useRef, useState } from 'react';
 
-interface ScrollAnimationOptions {
-  threshold?: number;
-  rootMargin?: string;
-}
-
-export function useScrollAnimation(options: ScrollAnimationOptions = {}) {
-  const { threshold = 0.2, rootMargin = '0px' } = options;
+/** Play one entrance on intersection. Content has its final layout before activation. */
+export function useScrollAnimation() {
   const ref = useRef<HTMLElement>(null);
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          // Once the element is visible, we don't need to observe it anymore
-          if (ref.current) observer.unobserve(ref.current);
-        }
-      },
-      { threshold, rootMargin }
-    );
-
-    const currentRef = ref.current;
-    if (currentRef) {
-      observer.observe(currentRef);
-    }
-
-    return () => {
-      if (currentRef) {
-        observer.unobserve(currentRef);
+    const element = ref.current;
+    if (!element || !('IntersectionObserver' in window)) return;
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        setIsVisible(true);
+        observer.disconnect();
       }
-    };
-  }, [threshold, rootMargin]);
+    });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
 
   return { ref, isVisible };
 }
-
-export default useScrollAnimation;

@@ -42,16 +42,14 @@ export default function Navbar() {
         <a className="brand" href="#home" onClick={() => setOpen(false)}>
           <span className="monogram" aria-hidden="true">is.</span>Indramani Singh
         </a>
+        <button className="menu-toggle" ref={trigger} type="button" aria-controls="navigation"
+          aria-expanded={open} aria-label={open ? 'Close navigation' : 'Open navigation'} onClick={() => setOpen(!open)}>
+          {open ? <X /> : <Menu />}
+        </button>
         <nav id="navigation" aria-label="Main navigation" className={open ? 'navigation open' : 'navigation'}>
           {links.map(([id, label]) => <a key={id} href={'#' + id} onClick={() => setOpen(false)}>{label}</a>)}
         </nav>
-        <div className="nav-actions">
-          <a className="header-contact" href="#contact" onClick={() => setOpen(false)}>Get in touch</a>
-          <button className="menu-toggle" ref={trigger} type="button" aria-controls="navigation"
-            aria-expanded={open} aria-label={open ? 'Close navigation' : 'Open navigation'} onClick={() => setOpen(!open)}>
-            {open ? <X /> : <Menu />}
-          </button>
-        </div>
+        <a className="header-contact" href="#contact" onClick={() => setOpen(false)}>Get in touch</a>
       </div>
     </header>
   );

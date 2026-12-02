@@ -7,7 +7,7 @@ export default function Hero() {
         <div className="wrap hero-layout">
           <div className="hero-copy">
             <p className="eyebrow"><span className="signal" aria-hidden="true" />Full-stack developer</p>
-            <h1>Indramani<br /><em>Singh</em><span className="orange">.</span></h1>
+            <h1>Indramani<br /><em>Singh</em><span className="name-period">.</span></h1>
             <p className="intro">I’m a computer engineering student in Noida. I build real-time web apps, Android experiences, and the interfaces that bring them to life.</p>
             <div className="actions">
               <a className="button primary" href="#projects"><FolderOpen size={18} />Explore my work</a>
