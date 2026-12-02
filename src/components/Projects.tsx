@@ -49,7 +49,7 @@ function Dashboard({ project }: { project: Project }) {
 }
 
 function Flagship({ project }: { project: Project }) {
-  return <article className="villa-launch">
+  return <article id="project-villa" className="villa-launch">
     <div className="wrap villa-head">
       <p className="product-label">{project.category}</p>
       <h3>Society Management <em>Portal.</em></h3>
@@ -77,7 +77,7 @@ export default function Projects() {
       <a className="text-link" href="https://github.com/INDRAMANI538"><Github size={16} />GitHub profile</a>
     </header>
     <Flagship project={lead} />
-    {supporting.map(project => <article className={'work-feature work-' + project.slug} key={project.slug}>
+    {supporting.map(project => <article id={'project-' + project.slug} className={'work-feature work-' + project.slug} key={project.slug}>
       <div className="wrap feature-layout">
         <div className="feature-copy">
           <p className="product-label">{project.category}</p><h3>{project.title}</h3>
