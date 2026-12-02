@@ -44,33 +44,16 @@ h3 { font-size: 1.45rem; line-height: 1.25; letter-spacing: -.035em; }
 .menu-toggle { display: none; width: 44px; height: 44px; place-items: center; border: 0; background: transparent; }
 .eyebrow, .meta, .issuer { font-family: var(--mono); }
 .eyebrow { display: flex; align-items: center; gap: .7rem; color: var(--accent); font-weight: 600; font-size: .8rem; text-transform: uppercase; letter-spacing: .12em; margin-bottom: 1rem; }
-.hero-socials, .contact-socials, .project-links { display: flex; flex-wrap: wrap; align-items: center; }
+.hero-socials, .contact-socials { display: flex; flex-wrap: wrap; align-items: center; }
 .button { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; border: 1px solid transparent; border-radius: .35rem; padding: .76rem 1.12rem; min-height: 46px; font-weight: 650; font-size: .95rem; line-height: 1.3; }
 .primary { color: var(--bg); background: var(--accent); }
 .hero-socials { gap: .35rem; }
 .hero-socials a, .contact-socials a { display: grid; place-items: center; width: 44px; height: 44px; color: var(--muted); }
-.section-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-md); }
-.text-link, .project-links a, .email-link { display: inline-flex; align-items: center; min-height: 44px; gap: .55rem; }
+.text-link, .email-link { display: inline-flex; align-items: center; min-height: 44px; gap: .55rem; }
 .text-link { font-size: .9rem; color: var(--muted); }
-.project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 2.5vw, 2rem); margin-top: 2rem; }
-.project-card { display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line); border-radius: .6rem; overflow: hidden; }
-.project-art { display: grid; place-items: center; height: clamp(12rem, 19vw, 16.5rem); padding: 1.75rem; overflow: hidden; }
-.project-art img { width: auto; max-width: 100%; max-height: 100%; min-height: 0; object-fit: contain; border-radius: .25rem; box-shadow: 0 8px 20px #14130f40; }
-.art-villa { background: #baba9c; }
-.art-chat { background: #9cb7c2; }
-.art-calc { background: #d9a98b; }
-.art-folio { background: #b6acc5; }
-.art-calc img { transform: rotate(-3deg); }
-.card-body { display: flex; align-items: flex-start; flex-direction: column; flex: 1; padding: clamp(1.1rem, 2vw, 1.75rem); }
 .meta, .issuer { color: var(--accent); font-size: .8rem; }
 .meta { text-transform: uppercase; letter-spacing: .075em; }
-.card-body h3 { margin-block: .5rem; }
-.card-body > p:not(.meta), .skill-grid p, .contact-intro { color: var(--muted); }
-.tags { display: flex; flex-wrap: wrap; list-style: none; padding: 0; gap: .4rem; margin: 1.05rem 0 1.3rem; }
-.tags li { border: 1px solid var(--line); border-radius: .24rem; color: var(--muted); font: .8rem/1.3 var(--mono); padding: .32rem .52rem; }
-.project-links { width: 100%; border-top: 1px solid var(--line); gap: 1.4rem; margin-top: auto; padding-top: .4rem; }
-.project-links a { font-size: .9rem; }
-.project-links a:first-child { color: var(--accent); }
+.skill-grid p, .contact-intro { color: var(--muted); }
 .skill-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 1.4rem; margin-top: 2rem; }
 .skill-grid article { border-top: 1px solid var(--line); padding-top: 1.4rem; }
 .skill-icon { color: var(--accent); }
@@ -116,10 +99,8 @@ fieldset:disabled { opacity: .75; }
   .skill-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
 }
 @media (max-width: 42rem) {
-  .split, .project-grid { grid-template-columns: minmax(0,1fr); }
-  .section-heading { align-items: flex-start; flex-direction: column; gap: .3rem; }
-  .project-grid, .skill-grid, .credentials { margin-top: 1.2rem; }
-  .project-art { height: clamp(11rem, 53vw, 16rem); padding: 1.3rem; }
+  .split { grid-template-columns: minmax(0,1fr); }
+  .skill-grid, .credentials { margin-top: 1.2rem; }
   .credentials summary { grid-template-columns: 1fr auto; gap: .3rem 1rem; }
   .credentials .issuer { grid-column: 1; }
   .credentials summary svg { grid-column: 2; grid-row: 1 / 3; }
