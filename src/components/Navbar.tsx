@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 
 const links = [
-  ['projects', 'Work'], ['about', 'About'], ['skills', 'Skills'],
-  ['education', 'Education'], ['certificates', 'Certificates'],
+  ['projects', 'Work'], ['about', 'About'],
+  ['education', 'Education'], ['certificates', 'Certificates'], ['skills', 'Skills'],
 ];
 
 export default function Navbar() {
