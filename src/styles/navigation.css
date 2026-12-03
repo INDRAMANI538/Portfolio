@@ -37,3 +37,19 @@ html:has(#mobile-nav[open]) { overflow:hidden; }
   #mobile-nav nav a:nth-child(n+3) { animation-delay:55ms; }
   @starting-style { #mobile-nav[open] { opacity:0; transform:translateY(-1rem); } }
 }
+@media (max-width: 55.999rem) {
+  html { scroll-padding-top: calc(4.5rem + env(safe-area-inset-top)); }
+  .aura-nav { padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left); height: calc(4rem + env(safe-area-inset-top)); }
+  .nav-shell { width: calc(100% - 1rem); }
+  .nav-signature { display: inline-flex; align-items: center; gap: .18em; min-height: 44px; white-space: nowrap; }
+  .nav-contact { white-space: nowrap; }
+  #mobile-nav { padding: max(1rem, env(safe-area-inset-top)) var(--gutter) max(1.5rem, env(safe-area-inset-bottom)); overscroll-behavior: contain; }
+}
+@media (max-width: 23rem) {
+  .nav-shell { gap: .4rem; }
+  .nav-signature { font-size: 1.04rem; }
+}
+@media (orientation: landscape) and (max-height: 32rem) {
+  #mobile-nav nav { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--gutter); margin-top: .5rem; }
+  #mobile-nav a { font-size: clamp(1.45rem, 4vw, 2.25rem); }
+}

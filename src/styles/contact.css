@@ -26,3 +26,9 @@
  .return-home svg { transition:transform var(--quick) var(--spring); }
  .return-home:hover svg { transform:translateY(-3px); }
 }
+@media (max-width: 55.999rem) {
+  .closing-layout { padding-block: clamp(2.5rem,7vw,4rem); }
+  .closing-layout :is(input,textarea) { font-size: max(16px,1rem); scroll-margin-block: 1rem; }
+  .closing-layout label { gap: .4rem; }
+  .closing-footer { padding-bottom: max(1.5rem, env(safe-area-inset-bottom)); }
+}

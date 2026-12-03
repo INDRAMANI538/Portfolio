@@ -95,3 +95,23 @@
     .launch-art::after { background: linear-gradient(to top, #0b0d0f, transparent 75%); }
   }
 }
+@media (max-width: 42rem) {
+  .launch-inner { min-height: min(calc(100svh - 4rem), 52rem); }
+  .launch-copy { padding-block: clamp(10rem, 29svh, 17rem) 1.5rem; }
+  .launch-art { height: clamp(17rem, 49svh, 28rem); width: 100%; }
+  .launch-art img { object-position: 50% 14%; }
+  .launch-intro { max-width: 36ch; }
+}
+@media (max-width: 24rem) and (max-height: 40rem) {
+  .launch-copy { padding-top: 7.7rem; }
+  .launch-art { width: 88%; height: 16rem; }
+  .launch h1 { font-size: clamp(3.25rem, 16vw, 3.75rem); }
+  .launch-role { margin-bottom: .8rem; }
+  .launch-actions { gap: .6rem; }
+}
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 32rem) {
+  .launch-copy { padding-block: 1.75rem; }
+  .launch h1 { font-size: clamp(3rem, 7vw, 4.8rem); }
+  .launch-role { margin-bottom: .85rem; }
+  .launch-intro { margin-block: 1rem; }
+}

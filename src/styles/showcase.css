@@ -91,3 +91,15 @@
   .villa-head h3 { margin-bottom: 0; font-size: clamp(4.5rem,6.7vw,6.6rem); text-wrap: initial; }
   .villa-summary { padding-bottom: .25rem; }
 }
+@media (pointer: coarse) {
+  .dashboard-plane,.dashboard-detail,.workflow-copy > div { animation: none; }
+  .dashboard-dialog { padding: .75rem; max-height: calc(100dvh - 2rem - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
+  .dashboard-scroll { max-height: calc(100dvh - 7rem - env(safe-area-inset-top) - env(safe-area-inset-bottom)); overscroll-behavior: contain; }
+  html:has(.dashboard-dialog[open]) { overflow: hidden; }
+}
+@media (max-width: 47.999rem) {
+  .dashboard-stage { aspect-ratio: auto; padding: 1rem .65rem .5rem; gap: .35rem; }
+  .dashboard-plane { width: 100%; margin: 0; }
+  .inspect-dashboard { position: static; justify-self: end; }
+  .work-chat .feature-art { margin-left: 0; }
+}

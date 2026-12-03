@@ -26,3 +26,6 @@
   --ease-out: cubic-bezier(.2,.75,.25,1);
   --spring: cubic-bezier(.22,1.38,.44,1);
 }
+@media (max-width: 64rem) {
+  :root { --gutter: max(clamp(1.25rem, 5vw, 4rem), env(safe-area-inset-left), env(safe-area-inset-right)); }
+}
