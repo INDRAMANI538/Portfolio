@@ -17,18 +17,11 @@
   [data-revealed="true"] .reveal-stagger > :nth-child(3) { animation-delay: 100ms; }
   [data-revealed="true"] .reveal-stagger > :nth-child(n+4) { animation-delay: 150ms; }
 
-  .button, .header-contact, .menu-toggle {
+  .button {
     transition: transform var(--quick) var(--spring), background-color var(--quick), border-color var(--quick);
   }
   @media (hover: hover) {
-    .button:hover, .header-contact:hover { transform: translateY(-1px); }
+    .button:hover { transform: translateY(-1px); }
   }
-  .button:active, .header-contact:active, .menu-toggle:active { transform: scale(.97); }
-  @media (max-width: 55.999rem) {
-    .navigation {
-      transition: transform var(--quick) var(--ease-out), opacity var(--quick), visibility 0s var(--quick);
-    }
-    .navigation.open { transition-delay: 0s; }
-    .navigation:not(.open) { pointer-events: none; interactivity: inert; }
-  }
+  .button:active { transform: scale(.97); }
 }
