@@ -28,7 +28,7 @@ export default function Skills() {
       </article>
       <article className="cap cap-back">
         <h3>Backend</h3><p>Node.js · Firebase · Python · Socket.io</p>
-        <div className="signal-path" aria-label="Chat message flow">
+        <div className="signal-path" role="group" aria-label="Chat message flow">
           <span>Sender</span><div><Waypoints aria-hidden="true" /><strong>Socket.io</strong></div><span>Group</span>
         </div>
         <p className="cap-note">Global Chat delivers messages to group conversations over WebSockets.</p>

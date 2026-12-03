@@ -17,15 +17,16 @@
 .villa-sequence { margin-top: clamp(2rem,5vw,5rem); view-timeline-name: --dashboard; }
 .dashboard-stage { position: relative; isolation: isolate; aspect-ratio: 1.96; display: grid; place-items: center; overflow: clip; perspective: 1200px; background: radial-gradient(ellipse at 54% 0%, #84958a, #40574b 54%, #243d32); }
 .dashboard-plane { width: 77%; border: 3px solid #34443b; border-radius: .6rem; overflow: hidden; box-shadow: 0 18px 35px #101f1a55; transform-origin: 50% 65%; }
-.dashboard-plane img { width: 100%; aspect-ratio: 1000/485; }
+.dashboard-plane img { height: auto; width: 100%; aspect-ratio: 1000/485; }
 .dashboard-detail { position: absolute; top: 48%; right: 6%; width: 31%; aspect-ratio: 2.35; overflow: hidden; border-radius: .4rem; box-shadow: 0 12px 24px #12201c55; opacity: 0; pointer-events: none; }
-.dashboard-detail img { max-width: none; width: 253%; transform: translate(-60.5%,-50.5%); }
+.dashboard-detail img { height: auto; max-width: none; width: 253%; transform: translate(-60.5%,-50.5%); }
 .inspect-dashboard { position: absolute; right: 1rem; bottom: .75rem; border: 0; border-radius: 3rem; padding-inline: 1rem; background: #192820; color: #fff; }
 .inspect-dashboard:focus-visible { outline-color: white; }
 .workflow-copy { display: grid; grid-template-columns: 1fr 1fr 1.25fr; gap: 1rem 3rem; margin-top: 2rem; border-top: 1px solid #9ba99c; padding-top: 1.5rem; }
 .workflow-copy h4 { font-size: 1.3rem; letter-spacing: -.035em; margin: 0 0 .45rem; }
 .workflow-copy .work-stack { grid-column: 1/-1; }
 .dashboard-dialog { width: min(94vw,90rem); padding: 1rem; border: 1px solid var(--line); background: var(--panel); color: var(--text); }
+.dashboard-dialog :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .dashboard-dialog::backdrop { background: #080c0de6; }
 .dashboard-dialog form { margin-bottom: .75rem; }
 .dashboard-dialog button { display: grid; place-items: center; width: 44px; height: 44px; background: none; border: 1px solid var(--control-line); border-radius: 50%; }

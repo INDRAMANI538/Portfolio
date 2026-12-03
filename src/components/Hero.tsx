@@ -31,7 +31,7 @@ export default function Hero() {
         </div>
         <div className="launch-footer">
           <p><span className="work-status">Open to work</span><span>Noida, India</span></p>
-          <div className="hero-socials" aria-label="Social profiles">
+          <div className="hero-socials" role="group" aria-label="Social profiles">
             <a href="https://github.com/indramani538" aria-label="GitHub"><Github size={18} /></a>
             <a href="https://www.linkedin.com/in/indramani-singh-625080359/" aria-label="LinkedIn"><Linkedin size={18} /></a>
             <a href="mailto:sindramani07@gmail.com" aria-label="Email Indramani"><Mail size={18} /></a>
