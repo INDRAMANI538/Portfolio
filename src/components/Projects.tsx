@@ -16,7 +16,7 @@ const projects = [
     demo: 'https://indracalculator.netlify.app', github: 'https://github.com/INDRAMANI538/INDRAcalculator' },
   { slug: 'folio', category: 'Personal website', title: 'Personal Portfolio',
     description: 'My evolving home on the web, bringing together project demos, design work, and my engineering journey.', tags: ['React', 'TypeScript', 'CSS'],
-    demo: 'https://portfolio-lihfwlxlo-indramani538s-projects.vercel.app/', github: 'https://github.com/INDRAMANI538/Portfolio' },
+    demo: 'https://indramaniportfolio.netlify.app/', github: 'https://github.com/INDRAMANI538/Portfolio' },
 ];
 
 type Project = typeof projects[number];
