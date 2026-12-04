@@ -1,4 +1,4 @@
-import { ArrowUpRight, Layers, Monitor, Smartphone, Waypoints } from 'lucide-react';
+import { ArrowUpRight, Monitor, Send, Smartphone } from 'lucide-react';
 import { useState } from 'react';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
 import '../styles/capabilities.css';
@@ -7,7 +7,8 @@ export default function Skills() {
   const { ref, isVisible } = useScrollAnimation();
   const [compact, setCompact] = useState(false);
   const [largeText, setLargeText] = useState(false);
-  const [wireframe, setWireframe] = useState(false);
+  const [design, setDesign] = useState<'Wireframe' | 'Type' | 'Interface'>('Interface');
+  const [message, setMessage] = useState(0);
   return <section ref={ref} data-revealed={isVisible} className="wrap section capabilities" id="skills">
     <p className="eyebrow">Capabilities</p>
     <h2 className="reveal-mask"><span>My <em>toolkit.</em></span></h2>
@@ -28,23 +29,33 @@ export default function Skills() {
       </article>
       <article className="cap cap-back">
         <h3>Backend</h3><p>Node.js · Firebase · Python · Socket.io</p>
-        <div className="signal-path" role="group" aria-label="Chat message flow">
-          <span>Sender</span><div><Waypoints aria-hidden="true" /><strong>Socket.io</strong></div><span>Group</span>
+        <div className="routing-demo" key={message} data-sent={message > 0}>
+          <svg aria-hidden="true" viewBox="0 0 300 98">
+            <g fill="none" stroke="currentColor">{['M15 49H118','M148 49C205 49 203 14 277 14','M148 49H277','M148 49C205 49 203 84 277 84'].map((path,i) =>
+              <g key={path}><path d={path}/><path className={i === 0 ? 'packet outgoing' : 'packet incoming'} pathLength="1" d={path}/></g>)}</g>
+            <g fill="#cbd9cd">{[[15,49],[277,14],[277,49],[277,84]].map(([cx,cy]) => <circle key={cx+','+cy} cx={cx} cy={cy} r="4"/>)}</g>
+            <rect x="114" y="30" width="38" height="38" rx="11" fill="#d5e5d4"/><path d="m136 34-14 19h10l-3 11 15-21h-11z" fill="#22372d"/>
+          </svg>
+          <div className="route-labels"><span>Sender</span><strong>Socket.io</strong><span>Group</span></div>
         </div>
+        <button className="route-action" onClick={() => setMessage(message + 1)}><Send size={15}/> Send test message</button>
+        <span className="route-status" role="status">{message > 0 ? 'Preview delivered to group' : 'Local message preview'}</span>
         <p className="cap-note">Global Chat delivers messages to group conversations over WebSockets.</p>
         <a href="#project-chat">Explore Global Chat <ArrowUpRight /></a>
       </article>
       <article className="cap cap-mobile">
-        <div className="phone-study" data-large={largeText} aria-hidden="true"><span /><b>Aa</b><i /><i /></div>
+        <div className="phone-study" data-large={largeText} aria-hidden="true"><span /><small>Display</small><b>Aa</b><i /><i /><small>{largeText ? 'Large' : 'Standard'}</small></div>
         <div><h3>Mobile</h3><p>Kotlin · Android development</p>
           <button className="wire-switch" aria-pressed={largeText} onClick={() => setLargeText(!largeText)}>Larger text preview</button>
         </div>
       </article>
       <article className="cap cap-design">
         <div><h3>Design</h3><p>Figma · UI/UX design · Wireframing</p>
-          <button className="wire-switch" aria-pressed={wireframe} onClick={() => setWireframe(!wireframe)}><Layers size={16}/> Wireframe view</button>
+          <div className="design-modes" role="group" aria-label="Design preview">{(['Wireframe','Type','Interface'] as const).map(mode =>
+            <button key={mode} aria-pressed={design === mode} onClick={() => setDesign(mode)}>{mode}</button>)}</div>
         </div>
-        <div className="type-study" data-wire={wireframe} aria-hidden="true"><b>Aa</b><span /><i /><i /><i /></div>
+        <div className="print-study" data-mode={design} aria-hidden="true"><span>Personal portfolio</span>
+          <b>{design === 'Type' ? 'Aa.' : 'Singh.'}</b><div className="print-lines"/><div className="print-swatch"/></div>
       </article>
     </div>
   </section>;

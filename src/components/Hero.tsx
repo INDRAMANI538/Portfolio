@@ -1,3 +1,4 @@
+import Engraving from './Engraving';
 import { ArrowDownRight, ArrowUpRight, Github, Linkedin, Mail } from 'lucide-react';
 import { useHeroDepth } from '../hooks/useHeroDepth';
 import '../styles/hero.css';
@@ -16,6 +17,7 @@ export default function Hero() {
             fetchPriority="high" alt="Indramani Singh at work in a university lab" />
         </div>
       </div>
+      <div className="launch-fold"><Engraving /></div>
       <div className="launch-inner">
         <div className="launch-copy">
           <p className="launch-role">Full-stack developer</p>

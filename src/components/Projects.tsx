@@ -1,5 +1,6 @@
 import { useRef } from 'react';
 import '../styles/showcase.css';
+import { useDashboardSequence } from '../hooks/useDashboardSequence';
 import { ExternalLink, Github, Maximize2, X } from 'lucide-react';
 
 const projects = [
@@ -35,11 +36,13 @@ function ProjectImage({ project }: { project: Project }) {
 }
 
 function Dashboard({ project }: { project: Project }) {
+  const stage = useDashboardSequence();
   const dialog = useRef<HTMLDialogElement>(null);
   return <>
-    <figure className="dashboard-stage">
+    <figure className="dashboard-stage" ref={stage}>
       <div className="dashboard-plane"><ProjectImage project={project} /></div>
       <div className="dashboard-detail" aria-hidden="true"><ProjectImage project={project} /></div>
+      <figcaption>Administrator workspace <span>Quick Actions</span></figcaption>
       <button className="inspect-dashboard" type="button" onClick={() => dialog.current?.showModal()}>
         <Maximize2 size={16} /> Inspect dashboard
       </button>

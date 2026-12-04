@@ -52,24 +52,13 @@
 .work-folio .feature-description { grid-column: 2; grid-row: 2; }
 .work-folio .work-actions { grid-column: 2; }
 .work-folio img { width: 100%; aspect-ratio: 900/364; }
-@keyframes dashboard-arrives {
-  0% { transform: translateY(7%) rotateX(17deg) rotateY(-8deg) scale(.88); }
-  48% { transform: rotateX(5deg) rotateY(-4deg) scale(.97); }
-  100% { transform: none; }
-}
-@keyframes isolate-actions {
-  0%, 100% { transform: translate(-11%,3%) scale(.88); opacity: 0; }
-  35%, 72% { transform: translate(2%,-12%) scale(1.13); opacity: 1; }
-}
 @keyframes workflow-emphasis { from { transform: translateY(.65rem); opacity: .68; } }
 @media (prefers-reduced-motion: no-preference) {
   .work-actions svg { transition: transform var(--quick) var(--spring); }
   .work-actions a:is(:hover,:focus-visible) svg { transform: translate(2px,-2px); }
   @supports (animation-timeline: view()) and (animation-range: entry) {
     @media (min-width: 48rem) {
-      .dashboard-plane, .dashboard-detail, .workflow-copy > div { animation: dashboard-arrives linear both; animation-timeline: --dashboard; animation-range: entry 0% cover 66%; }
-      .dashboard-detail { animation-name: isolate-actions; animation-range: entry 40% cover 68%; }
-      .workflow-copy > div { animation-name: workflow-emphasis; animation-range: cover 40% cover 70%; }
+      .workflow-copy > div { animation: workflow-emphasis linear both; animation-timeline: --dashboard; animation-range: cover 40% cover 70%; }
     }
   }
 }
@@ -103,4 +92,44 @@
   .dashboard-plane { width: 100%; margin: 0; }
   .inspect-dashboard { position: static; justify-self: end; }
   .work-chat .feature-art { margin-left: 0; }
+}
+
+.dashboard-stage {
+  background-color:#152b27;
+  background-image:linear-gradient(125deg,transparent 28%,#76928738 49%,transparent 70%),repeating-linear-gradient(155deg,transparent 0 22px,#a2c0b31b 23px,transparent 24px);
+  border-radius:2px;
+}
+.dashboard-stage figcaption { position:absolute; left:4%; bottom:5%; color:#e1ebe6; font:.68rem/1.5 var(--mono); opacity:0; }
+.dashboard-stage figcaption span { display:block; font:italic 1.7rem Georgia,serif; }
+.dashboard-detail { top:45%; right:4%; width:36%; aspect-ratio:2.5; border:1px solid #c7d4c9; }
+.dashboard-detail img { width:254%; transform:translate(-60%,-51%); }
+.work-chat .feature-art { border-radius:2rem 2rem 0 0; background:#344f5c; }
+.work-calc .feature-art { border-block:1px solid #75796b; padding-block:2rem; }
+.work-folio .feature-art { border:clamp(.4rem,1vw,1rem) solid #494a46; border-radius:.85rem; }
+@media (prefers-reduced-motion:no-preference) {
+ @supports (animation-timeline:view()) {
+  .work-chat .feature-art img,.work-folio .feature-art { animation:product-rise linear both; animation-timeline:view(); animation-range:entry 0% cover 48%; }
+ }
+}
+@keyframes product-rise { from { transform:perspective(1100px) rotateX(7deg) translateY(6%) scale(.96); } }
+@media (pointer:coarse) { .work-chat .feature-art img,.work-folio .feature-art { animation:none; } }
+
+@media (min-width:56rem) {
+ .villa-sequence { width:min(91rem,calc(100% - 2 * var(--gutter))); }
+ .dashboard-stage { aspect-ratio:2.14; }
+ .dashboard-plane { width:72%; margin-left:21%; }
+ .dashboard-detail { width:33%; right:6%; top:49%; }
+ .dashboard-stage figcaption { left:3.5%; bottom:20%; max-width:19%; text-transform:uppercase; letter-spacing:.08em; }
+ .dashboard-stage figcaption span { margin-top:1rem; font:italic clamp(2.1rem,4.8vw,5.2rem)/.91 Georgia,serif; letter-spacing:-.065em; text-transform:none; }
+ .dashboard-stage figcaption::after { content:''; display:block; margin-top:1.5rem; width:3rem; height:1px; background:#b2c8bd; }
+ .dashboard-stage .inspect-dashboard { bottom:4%; right:3%; }
+ .workflow-copy { max-width:var(--content); margin-inline:auto; }
+}
+@media(min-width:56rem) and (prefers-reduced-motion:reduce), (min-width:56rem) and (hover:none) {
+ .dashboard-plane { margin-left:0; width:82%; }
+}
+@media(min-width:56rem) {
+ .work-calc .feature-art { position:relative; isolation:isolate; padding-block:3rem; overflow:clip; }
+ .work-calc .feature-art::before { content:""; position:absolute; z-index:-1; width:90%; aspect-ratio:1; border:1px solid #888e792e; border-radius:50%; box-shadow:0 0 0 1.5rem #b3b59c08,0 0 0 3rem #b3b59c08; }
+ .work-chat .feature-art { padding:12% 8% 0 14%; border-radius:4rem .4rem .4rem .4rem; }
 }
