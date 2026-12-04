@@ -1,0 +1,114 @@
+{
+  "version": "13.7.0",
+  "entry": "index-D181b_Ib.js",
+  "runs": [
+    {
+      "mode": "desktop",
+      "run": 1,
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "first-contentful-paint": 201.719,
+        "largest-contentful-paint": 321.719,
+        "cumulative-layout-shift": 0,
+        "total-blocking-time": 0,
+        "speed-index": 401.543,
+        "mainthread-work-breakdown": 163.203
+      }
+    },
+    {
+      "mode": "desktop",
+      "run": 2,
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "first-contentful-paint": 323.345,
+        "largest-contentful-paint": 342.345,
+        "cumulative-layout-shift": 0,
+        "total-blocking-time": 0,
+        "speed-index": 420.262,
+        "mainthread-work-breakdown": 176.45
+      }
+    },
+    {
+      "mode": "desktop",
+      "run": 3,
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "first-contentful-paint": 201.605,
+        "largest-contentful-paint": 321.605,
+        "cumulative-layout-shift": 0,
+        "total-blocking-time": 0,
+        "speed-index": 399.346,
+        "mainthread-work-breakdown": 150.952
+      }
+    },
+    {
+      "mode": "mobile",
+      "run": 1,
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "first-contentful-paint": 752.277,
+        "largest-contentful-paint": 1352.277,
+        "cumulative-layout-shift": 0,
+        "total-blocking-time": 31.5,
+        "speed-index": 1220.438,
+        "mainthread-work-breakdown": 678.076
+      }
+    },
+    {
+      "mode": "mobile",
+      "run": 2,
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "first-contentful-paint": 751.469,
+        "largest-contentful-paint": 1351.469,
+        "cumulative-layout-shift": 0,
+        "total-blocking-time": 33.5,
+        "speed-index": 1245.473,
+        "mainthread-work-breakdown": 729.168
+      }
+    },
+    {
+      "mode": "mobile",
+      "run": 3,
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "first-contentful-paint": 751.968,
+        "largest-contentful-paint": 1351.968,
+        "cumulative-layout-shift": 0,
+        "total-blocking-time": 29,
+        "speed-index": 1255.457,
+        "mainthread-work-breakdown": 736.152
+      }
+    }
+  ]
+}
