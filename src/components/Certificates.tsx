@@ -82,8 +82,8 @@ const certificates = [
 
 export default function Certificates() {
   return (
-    <section className="wrap section" id="certificates">
-      <p className="eyebrow">Credentials</p><h2>Certificates &amp; <em>achievements.</em></h2>
+    <section className="wrap section proof-chapter" id="certificates">
+      <p className="eyebrow">Credentials</p><h2>Selected <em>credentials.</em></h2>
       <div className="credentials">{certificates.map(cert =>
         <details key={cert.link}>
           <summary><span className="issuer">{cert.issuer}</span><span>{cert.title}</span><Plus size={18} /></summary>

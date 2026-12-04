@@ -16,10 +16,12 @@ export default function App() {
       <main id="main" tabIndex={-1}>
         <Hero />
         <Projects />
-        <About />
+        <div className="identity-story">
+          <About />
+          <Education />
+          <Certificates />
+        </div>
         <Skills />
-        <Education />
-        <Certificates />
         <Contact />
       </main>
       <Footer />

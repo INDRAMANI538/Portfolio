@@ -1,0 +1,22 @@
+# Motion strategy for M8.1
+
+Use native document scrolling for the site. Make the flagship dashboard the first controlled comparison between the existing CSS sequence and a richer, section-local timeline. The existing plane separation and reveal effects are useful baselines. Their shared scroll axis makes reversal simple. Coordinating a new multi-step scene across independently sized content, pointer interruption, resize and breakpoint changes is where declarative ranges become difficult to tune.
+
+| Technique | Proposed use and constraints |
+|---|---|
+| Native CSS | Keep transform/opacity for control feedback, title masks and short view timelines. Feature-detect timeline and range support. Preserve final static layout as the default. A custom easing curve describes a fixed transition. It cannot carry velocity from an interrupted gesture into the next state. M8’s measured compositor finding illustrates why the animated property matters. [Chrome scroll-driven animations](https://developer.chrome.com/docs/css-ui/scroll-driven-animations) |
+| GSAP + ScrollTrigger | Prototype one reversible dashboard sequence with named beats for approach, detail separation and return. Use a lazy section chunk after LCP. Scope registration/cleanup to mount, media preferences and breakpoint. Revert transforms and remove triggers on teardown. Compare timeline precision and cross-engine behavior with CSS. Avoid pinning interactive links or assigning both systems to the same transform. [ScrollTrigger](https://gsap.com/docs/v3/Plugins/ScrollTrigger/) |
+| Lenis | Consider only if a controlled pointer-wheel test finds a scroll synchronization problem with a visible effect. A smoothing layer introduces another clock and changes input handling. Verify native touch, hash navigation, back/forward, browser find and keyboard scrolling. Keep the native path for reduced motion. [Lenis](https://github.com/darkroomengineering/lenis) |
+| Installed Framer Motion | Trial its spring values for one interruptible pointer response or CTA. Compare against the current exponential smoothing. Use motion values outside React render state. Load only if the velocity response materially improves the interaction. Avoid a second engine for the dashboard timeline. [Motion springs](https://motion.dev/docs/react-use-spring) |
+| SVG and CSS 3D | Use original SVG paths for controlled line reveals, or transform small CSS planes to illustrate interface construction. Prefer transforming a group over repainting complex masks and shadows across the viewport. Inspect paint and layer bounds at phone and desktop DPR. |
+| WebGL | Reserve for a scene requiring real geometry, lighting or occlusion that the existing portrait and planes cannot express. Prototype one canvas with an immediate image fallback, bounded DPR and on-demand frames. Dispose textures, materials and renderer, handle context loss and test repeated mounts. Decoded textures and extra render targets consume memory even when network files are small. [Three.js cleanup](https://threejs.org/manual/pages/cleanup.html) |
+
+## Implementation sequence after approval
+
+1. Capture the existing dashboard at three matched scroll offsets, plus a reversal and mobile poster. Choose one visible storytelling improvement and keep content, CTA order and mobile fallback identical across prototypes.
+2. Build a section-scoped prototype behind a local development switch. Compare its sequencing and interruption with the CSS baseline under resize, back navigation and live reduced-motion changes. Select one controller before shipping.
+3. Inspect a desktop and a physical iPhone performance trace with the display refresh rate recorded. Compare p95 frame interval and long tasks, paint area, composited layers and memory across ten enter/exit cycles. Require zero scripted idle frames once the scene settles and pause when offscreen/hidden.
+4. Repeat the M8 mobile/desktop Lighthouse protocol. Record initial and deferred gzip cost separately. Preserve performance ≥90, accessibility/best practices/SEO ≥95, LCP ≤2.5s, CLS ≤0.1 and TBT ≤200ms. Keep the simpler version if the enhanced choreography fails user-visible or accessibility gates.
+5. Apply the winning pattern to the hero or capabilities only after reviewing side-by-side captures. Recheck keyboard focus, static reading order, image quality and the complete fallbacks with blocked enhancement code.
+
+M8 measured the current implementation only. Candidate library, GPU and physical-device costs remain prototype measurements for M8.1.

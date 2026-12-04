@@ -1,0 +1,52 @@
+.identity-story { background: linear-gradient(#101112, #191a1c 38%, #121315 78%, #101112); }
+.identity { position: relative; isolation: isolate; overflow: clip; }
+.identity-inner { position: relative; padding-block: var(--section-space); border-top: 1px solid var(--line); }
+.identity h2 { position: relative; z-index: 1; font-size: clamp(3.35rem, 7.4vw, 6.6rem); line-height: .99; letter-spacing: -.075em; }
+.identity-story h2 em { color: #c9c7c1; }
+.identity h2 .reveal-mask { display: inline-block; vertical-align: top; padding: .02em .12em .1em 0; }
+.interface-study { position: absolute; width: 29%; height: 13rem; right: 1%; top: 15%; perspective: 700px; }
+.plane { position: absolute; inset: 16% 7%; border: 1px solid #929497; border-radius: .6rem; transform: rotateX(54deg) rotateZ(-30deg); }
+.plane-base { top: 47%; bottom: -15%; background: #232528; box-shadow: 0 12px 30px #0005; }
+.plane-mesh { top: 32%; bottom: 0; background: repeating-linear-gradient(90deg, transparent 0 23px,#aaa4 23px 24px), repeating-linear-gradient(transparent 0 23px,#aaa4 23px 24px),#2d2e31; }
+.plane-face { background: linear-gradient(115deg,#e2e1db,#82858b); display: grid; grid-template: 14% 1fr / 23% 1fr; padding: 8%; gap: 10%; }
+.plane-face i { grid-column: span 2; border-bottom: 1px solid #57595b; }
+.plane-face b { background: #595b60; }
+.plane-face span { background: repeating-linear-gradient(#65676c 0 2px,transparent 2px 11px); }
+.identity-prose { margin: clamp(3rem,6vw,6rem) 2% 0 auto; max-width: 39rem; position: relative; }
+.identity-prose p:first-child { font-size: clamp(1.5rem,2.6vw,2.6rem); line-height: 1.17; letter-spacing: -.045em; }
+.identity-prose p + p { margin-top: 1.25rem; color: var(--muted); max-width: 56ch; }
+.study-layout { display: grid; grid-template-columns: 1fr 1.7fr; align-items: start; gap: var(--gutter); border-block: 1px solid var(--line); }
+.study-list { list-style: none; padding: 0; }
+.study-list li { display: grid; grid-template-columns: 8rem 1fr; gap: 1.25rem; padding-block: 2rem; border-top: 1px solid var(--line); }
+.study-list li:first-child { padding-top: 0; border: 0; }
+.study-list li:last-child { padding-bottom: 0; }
+.study-list .meta { padding-top: .35em; }
+.study-list h3 { font-weight: 550; letter-spacing: -.04em; }
+.study-list strong { display: block; margin-block: .55rem .35rem; font-weight: 500; }
+.study-list p { color: var(--muted); }
+.proof-chapter .credentials { margin-top: 3rem; }
+.proof-chapter summary { padding-block: 1.45rem; }
+.proof-chapter summary span:nth-child(2) { font-size: clamp(1rem,1.6vw,1.45rem); letter-spacing: -.025em; }
+.proof-chapter details[open] { background: var(--band); }
+.proof-chapter .credential-detail { margin-left: 23%; }
+@media (min-width: 65rem) and (min-height: 38rem) {
+  .study-layout > div { position: sticky; top: 7rem; }
+}
+@keyframes unfold { from { transform: translateY(1.3rem) rotateX(58deg) rotateZ(-30deg); } }
+@keyframes read-in { from { opacity: .72; } to { opacity: 1; } }
+@media (prefers-reduced-motion: no-preference) {
+  .proof-chapter summary svg { transition: transform var(--quick) var(--ease-out); }
+  @supports (animation-timeline: view()) and (animation-range: entry) {
+    .identity { view-timeline-name: --identity; }
+    .plane-face { animation: unfold linear both; animation-timeline: --identity; animation-range: entry 15% exit 0%; }
+    .identity-prose p:first-child { animation: read-in linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+  }
+}
+@media (max-width: 48rem) {
+  .identity-inner { display: grid; }
+  .interface-study { position: relative; width: min(80%,21rem); height: 10rem; justify-self: end; right: 0; top: 0; margin-block: 1rem 2rem; }
+  .identity-prose { margin: 1.5rem 0 0; }
+  .study-layout { grid-template-columns: 1fr; gap: 2rem; }
+  .study-list li { grid-template-columns: 1fr; gap: .55rem; }
+  .proof-chapter .credential-detail { margin-left: 0; }
+}
