@@ -11,12 +11,14 @@ function enter(start: number, end: number, from: string): Keyframe[] {
 }
 
 const chat: CreateTracks = track => [
-  track('.chat-window', [{ transform: 'rotateY(-16deg) rotateZ(-4deg) scale(.86)' }, { offset: .65, transform: 'rotateY(-5deg) rotateZ(-2deg)' }, { transform: 'none' }]),
-  ...['.first-message', '.reply', '.last-message'].map((selector, i) => {
-    const start = .19 + i * .13;
-    const from = i === 1 ? 'translate(16%,38%)' : 'translate(-12%,38%)';
-    return track(selector, enter(start, start + .13, from));
-  }),
+  track('.chat-window', [{ transform: 'translateY(8%) rotateY(-18deg) rotateX(7deg) scale(.88)' }, { offset: .55, transform: 'rotateY(-4deg) scale(.98)' }, { offset: .82, transform: 'none' }, { transform: 'none' }]),
+  track('.nexus-status', [{ opacity: .25 }, { offset: .18, opacity: 1 }, { opacity: 1 }]),
+  track('.nexus-compose', [{ opacity: 0, clipPath: 'inset(0 100% 0 0)' }, { offset: .18, opacity: 1, clipPath: 'inset(0 100% 0 0)' }, { offset: .36, opacity: 1, clipPath: 'inset(0 0 0 0)' }, { offset: .42, opacity: 0, clipPath: 'inset(0)' }, { opacity: 0 }]),
+  track('.nexus-send', [{ opacity: 0 }, { offset: .36, opacity: 0 }, { offset: .4, opacity: 1 }, { offset: .46, opacity: 0 }, { opacity: 0 }]),
+  track('.first-message', enter(.39, .49, 'translate(12%,25%)')),
+  track('.nexus-typing', [{ opacity: 0 }, { offset: .48, opacity: 0 }, { offset: .54, opacity: 1 }, { offset: .61, opacity: 1 }, { offset: .66, opacity: 0 }, { opacity: 0 }]),
+  track('.reply', enter(.63, .73, 'translate(-12%,25%)')),
+  track('.last-message', enter(.75, .86, 'translate(12%,25%)')),
 ];
 
 const keys = [
@@ -47,13 +49,19 @@ const portfolio: CreateTracks = track => [
 export function ChatScene() {
   const ref = useProjectSequence(chat);
   return <figure ref={ref} className="product-scene chat-scene">
-    <img className="chat-window" src="/images/chat-520.webp" srcSet="/images/chat-520.webp 520w, /images/chat-680.webp 680w" sizes="(max-width:48rem) 56vw, 27vw" width="680" height="709" loading="lazy" alt="Global Chat conversation window" />
-    <div className="exchange">
-      <p className="first-message">Ready to review the layout?</p>
-      <p className="reply">Yes, share it here.</p>
-      <p className="last-message">Let’s start with mobile.</p>
+    <div className="chat-window">
+      <img src="/images/nexus-640.webp" srcSet="/images/nexus-640.webp 640w, /images/nexus-1200.webp 1200w" sizes="(max-width:48rem) 90vw, 45vw" width="1200" height="675" loading="lazy" alt="NEXUS dark messaging workspace with conversation sidebar and message composer" />
+      <div className="nexus-status" aria-hidden="true" />
+      <div className="exchange" aria-hidden="true">
+        <p className="first-message">Ready to ship the update?</p>
+        <p className="reply">All set. Let’s go live.</p>
+        <p className="last-message">See you on the other side.</p>
+        <span className="nexus-typing">•••</span>
+      </div>
+      <span className="nexus-compose" aria-hidden="true">Ready to ship the update?</span>
+      <span className="nexus-send" aria-hidden="true" />
     </div>
-    <figcaption>Illustrative group conversation</figcaption>
+    <figcaption>NEXUS · Illustrative live conversation</figcaption>
   </figure>;
 }
 
