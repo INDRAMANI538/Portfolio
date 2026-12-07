@@ -11,20 +11,21 @@
   font:500 clamp(.64rem,1vw,.76rem)/1.45 var(--mono);
   letter-spacing:.06em;
 }
-.chat-scene { aspect-ratio:1.04; background:#b6ced5; color:#203843; border-radius:3.8rem .24rem .24rem .24rem; }
-.chat-window {
-  position:absolute; left:6%; top:8%; width:67%; height:auto; border:.3rem solid #263d49;
-  border-radius:.85rem; box-shadow:0 1.25rem 2.8rem #1438493d;
+.chat-scene { aspect-ratio:1.04; background:radial-gradient(ellipse at 50% 35%,#393044,#211e29 65%,#19171f); color:#d9cce9; border-radius:3.8rem .24rem .24rem .24rem; }
+.chat-window { position:absolute; left:5%; top:18%; width:90%; aspect-ratio:16/9; border:1px solid #655777; border-radius:1.4cqw; overflow:hidden; box-shadow:0 2rem 3rem #09070e88; }
+.chat-window img { display:block; width:100%; height:auto; }
+.nexus-status { position:absolute; left:74%; top:4.6%; width:.55%; aspect-ratio:1; border-radius:50%; background:#9be6c4; box-shadow:0 0 1.1cqw #9be6c4; }
+.exchange { position:absolute; inset:11% 1% 16% 20.3%; background:#151519; display:flex; flex-direction:column; justify-content:center; gap:2.3cqw; padding:3cqw; }
+.exchange p { margin:0; padding:.65em .9em; max-width:90%; width:fit-content; border:1px solid #393343; border-radius:.8em .8em .2em .8em; font:500 clamp(.65rem,2.5cqw,1.15rem)/1.25 var(--sans); background:#a482f5; color:#181322; align-self:flex-end; }
+.exchange .reply { align-self:flex-start; background:#282530; color:#e8dff5; border-radius:.8em .8em .8em .2em; }
+.nexus-typing { position:absolute; left:5%; top:53%; background:#282530; color:#bda5ff; padding:.2em .8em; border-radius:1em; font-size:3cqw; opacity:0; }
+.nexus-compose { position:absolute; left:29%; top:89%; width:53%; background:#1c1c23; color:#e5ddf5; font:500 1.45cqw/1.3 var(--sans); opacity:0; }
+.nexus-send { position:absolute; left:85.5%; top:89%; width:6%; height:5%; border-radius:.6cqw; box-shadow:0 0 1.8cqw #bda5ff; opacity:0; }
+@media(max-width:47.999rem) {
+  .chat-window { top:15%; }
+  .exchange p { font-size:clamp(.65rem,2.8cqw,.9rem); }
+  .chat-scene { aspect-ratio:1.18; }
 }
-.exchange {
-  position:absolute; right:5%; top:28%; width:66%; display:grid; gap:.65rem; justify-items:start;
-}
-.exchange p {
-  padding:.68em 1em; max-width:94%; width:fit-content; border-radius:1.2rem 1.2rem 1.2rem .18rem;
-  font:500 clamp(.85rem,3.6cqw,1.48rem)/1.25 var(--sans); letter-spacing:-.025em;
-  background:#f5f5ec; color:#173842; box-shadow:0 .3rem .8rem #163a481c;
-}
-.exchange .reply { justify-self:end; background:#183f4c; color:white; border-radius:1.2rem 1.2rem .18rem 1.2rem; }
 .calc-scene {
   grid-column:1; grid-row:1; aspect-ratio:1.1; color:#ebe5cf; background:#35372e;
   border-block:1px solid #989b85;

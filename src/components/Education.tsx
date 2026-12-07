@@ -1,7 +1,7 @@
 const milestones = [
   ['2023', 'Matriculation (Class 10)', 'CBSE Board', 'Secondary education with an emphasis on mathematics and science.'],
-  ['2023 – Present', 'Diploma in Computer Engineering', 'Noida International University', 'Web technologies, software development, and Android applications.'],
-  ['Planned', 'B.Tech in Computer Science', 'Software development & AI', 'My next academic goal, with a focus on AI, cloud computing, and system architecture.'],
+  ['2023 – 2026', 'Diploma in Computer Science and Engineering', 'Noida International University', 'Completed diploma studies with a focus on programming, web technologies and software development.'],
+  ['2026 – Present', 'B.Tech in Computer Science and Engineering', 'Noida International University', 'Currently pursuing a bachelor’s degree, developing my knowledge of algorithms, software engineering and computer systems.'],
 ];
 
 export default function Education() {
